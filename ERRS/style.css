@@ -1,0 +1,259 @@
+/* ===== General ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #222;
+    background: #fff;
+    max-width: 960px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+a { color: #222; }
+
+/* ===== Top bar: logo + links ===== */
+nav {
+    order: -1;               /* move the bar above the header */
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 16px;
+    border: 2px solid #bbb;
+    padding: 10px;
+}
+
+nav::before {
+    content: "Restaurant Logo";
+    margin-right: auto;
+    border: 2px solid #bbb;
+    padding: 8px 16px;
+    font-size: 14px;
+}
+
+nav a {
+    border: 2px solid #bbb;
+    padding: 8px 18px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover, button:hover { background: #eee; }
+
+/* ===== Restaurant name box ===== */
+header {
+    border: 2px solid #bbb;
+    padding: 24px 16px;
+}
+
+header h1 { font-size: 28px; margin-bottom: 6px; }
+
+/* ===== Menu cards ===== */
+main > h2 { font-size: 20px; margin-bottom: 4px; }
+main > h2 + p { margin-bottom: 10px; }
+
+table, td { border: 0; }
+table { display: block; width: 100%; }
+
+tbody {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    border: 2px solid #bbb;
+}
+
+tr:first-child { display: none; }   /* hide table headings */
+
+tr {
+    display: flex;
+    flex-direction: column;
+    padding: 10px;
+    border-right: 2px solid #bbb;
+}
+
+tr:last-child { border-right: 0; }
+
+td { display: block; text-align: left; }
+td:nth-child(2) { font-weight: bold; margin: 12px 0 6px; }
+td:nth-child(3) { font-size: 14px; }
+
+td img {
+    display: block;
+    width: 100%;
+    height: 130px;
+    object-fit: cover;
+    background: #ddd;
+}
+
+/* ===== Offers ===== */
+section {
+    position: relative;
+    margin-top: 34px;
+    border: 2px solid #bbb;
+    padding: 16px;
+    text-align: center;
+}
+
+section h2 {
+    position: absolute;
+    left: 0;
+    top: -34px;
+    font-size: 20px;
+}
+
+section h3 { font-size: 16px; margin: 8px 0 4px; }
+
+/* ===== Footer: 3 boxes ===== */
+footer {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 2fr 2fr 1fr;
+    column-gap: 16px;
+    border: 2px solid #bbb;
+    padding: 10px;
+    text-align: center;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+footer > * {
+    padding: 4px 8px;
+    border: 0 solid #bbb;
+    border-left-width: 2px;
+    border-right-width: 2px;
+}
+
+footer h2, footer h3 { font-size: 15px; border-top-width: 2px; }
+
+/* Contact Information */
+footer h2 { grid-area: 1 / 1; }
+footer h2 + p { grid-area: 2 / 1; }
+footer h2 + p + p { grid-area: 3 / 1; border-bottom-width: 2px; }
+
+/* Social Media */
+footer h3 { grid-area: 1 / 2; }
+footer h3 + a { grid-area: 2 / 2 / 4 / 3; border-bottom-width: 2px; }
+
+/* Accessibility Link */
+footer h3 + a + p {
+    grid-area: 1 / 3 / 4 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-width: 2px;
+}
+
+#accessibility, footer > p:last-child {
+    grid-column: 1 / -1;
+    border: 0;
+}
+
+#accessibility:empty { display: none; }
+
+/* ===== Login page ===== */
+body:has(form) header { display: none; }
+
+body:has(form) main {
+    width: 100%;
+    max-width: 440px;
+    margin: 30px auto;
+    border: 2px solid #bbb;
+    padding: 28px 32px;
+    text-align: center;
+}
+
+form { margin-top: 20px; text-align: left; }
+form br { display: none; }
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 6px;
+}
+
+input, button {
+    display: block;
+    width: 100%;
+    height: 42px;
+    border: 2px solid #bbb;
+    background: #fff;
+    font-size: 16px;
+}
+
+input { padding: 0 10px; margin-bottom: 18px; }
+
+button {
+    margin: 8px 0 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* Login page footer: 2 boxes */
+body:has(form) footer { grid-template-columns: 1fr 1fr; }
+body:has(form) footer > p,
+body:has(form) footer > p:last-child {
+    grid-column: auto;
+    border: 2px solid #bbb;
+    padding: 10px;
+}
+
+/* ===== Phones ===== */
+@media (max-width: 600px) {
+    tbody { grid-template-columns: 1fr; }
+    tr { border-right: 0; border-bottom: 2px solid #bbb; }
+    tr:last-child { border-bottom: 0; }
+    footer, body:has(form) footer { display: flex; flex-direction: column; }
+    footer > * { border: 0; }
+}
+
+/* ===== Colors ===== */
+body { background: #fff8f0; color: #3b2a22; }
+a { color: #4f0302; }
+
+nav { background: #4f0302; border-color: #4f0302; border-radius: 10px; }
+nav::before {
+    content: "";
+    width: 180px;
+    height: 120px;
+    border-radius: 8px;
+    padding: 0;
+    border: 0;
+    background: url("IMAGES/LogoERRS.jpg") center / cover no-repeat;
+}
+nav a { color: #fff; border-color: #f2b544; border-radius: 6px; }
+nav a:hover { background: #f2b544; color: #3b2a22; }
+
+header { background: #f6e0c4; border-color: #e8c79c; border-radius: 10px; }
+header h1, main > h2, section h2, body:has(form) main h2 { color: #4f0302; }
+
+tbody { background: #fff; border-color: #e8c79c; }
+tr { border-color: #e8c79c; }
+td img { border-radius: 10px; }
+td:nth-child(3) { color: #c2571a; font-weight: bold; }
+
+section { background: #fdebc8; border-color: #f2b544; border-radius: 10px; }
+
+footer { background: #3b2a22; border-color: #3b2a22; color: #fff8f0; border-radius: 10px; }
+footer > *, body:has(form) footer > p, body:has(form) footer > p:last-child { border-color: #a8846a; }
+footer a { color: #f2b544; }
+
+body:has(form) main { background: #fff; border-color: #e8c79c; border-radius: 14px; }
+input { border-color: #e8c79c; border-radius: 6px; }
+input:focus { outline: 3px solid #f2b544; }
+button { background: #4f0302; border-color: #4f0302; color: #fff; border-radius: 6px; }
+button:hover { background: #350302; }
+
+nav::before {
+    content: "";
+    width: 180px;
+    height: 120px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: url("IMAGES/Logo.jpg.jfif") center / cover no-repeat;
+}
